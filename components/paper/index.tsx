@@ -10,8 +10,8 @@ export { InkDraw } from "./InkDraw";
 /** Numbered section: "§1 The Proof" */
 export function Section({ n, title, id, children, className = "" }: { n: number | string; title: string; id?: string; children: ReactNode; className?: string }) {
   return (
-    <section id={id} className={`paper-grid py-16 md:py-24 border-t rule ${className}`}>
-      <div className="paper-main">
+    <section id={id} className={`py-16 md:py-24 border-t rule ${className}`}>
+      <div className="max-w-[1180px] mx-auto px-4 lg:px-10">
         <h2 className="font-display text-3xl md:text-5xl leading-tight mb-8">
           {title}
         </h2>

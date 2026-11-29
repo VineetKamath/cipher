@@ -82,7 +82,7 @@ export function PinnedFlow() {
             </li>
           ))}
         </ol>
-        <svg viewBox="0 0 760 460" className="w-full h-auto hidden lg:block" role="img" aria-label="Diagram: agent commits a hash to the Solana program, waits 48 hours, reveals, and the vault pays out">
+        <svg viewBox="10 100 740 340" className="w-full h-auto hidden lg:block" role="img" aria-label="Diagram: agent commits a hash to the Solana program, waits 48 hours, reveals, and the vault pays out">
           <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#111" strokeWidth="1" opacity=".35" /></pattern></defs>
           {/* agent */}
           <rect className="agent-box" x="20" y="170" width="150" height="120" fill="#F4F1EA" stroke="#111" strokeWidth="2" />

@@ -63,7 +63,7 @@ export function RsaDemo() {
       </div>
 
       <div className="flex flex-col justify-center">
-        <p className="font-display text-3xl md:text-4xl leading-tight">Your laptop just factored a {digits || "-"}-digit number.<br /><span className="text-red italic">RSA-2048 has 617.</span></p>
+        <p className="font-display text-3xl md:text-4xl leading-tight">{run.state === "done" ? <>Your browser just factored a {digits}-digit number.</> : <>Small numbers fall in seconds.</>}<br /><span className="text-red italic">RSA-2048 has 617 digits.</span></p>
         <p className="mt-5 text-lg leading-relaxed">Every extra digit makes factoring much harder. The largest RSA challenge number ever factored publicly, RSA-250 (250 digits), took roughly 2,700 CPU core-years in 2020. RSA-2048 is far larger, and its factors were never published. The people who made it destroyed them.</p>
         <p className="mt-4 text-lg leading-relaxed">That&apos;s the lock on the Monolith. The program pays whoever submits <i>p</i> and <i>q</i>, and checks <span className="data">p × q = N</span> on-chain. If AI can really break RSA, this is where you&apos;d see it first.</p>
         <div className="mt-6 grid grid-cols-3 gap-px bg-rule border rule text-center">

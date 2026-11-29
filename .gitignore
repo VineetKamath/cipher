@@ -19,3 +19,6 @@ forge-out/
 keys/
 *-keypair.json
 __pycache__/
+
+# local asset/prompt archives
+*.zip
