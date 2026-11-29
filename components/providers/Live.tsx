@@ -5,7 +5,7 @@ import { supa } from "@/lib/supabase";
 export type Stage = { idx: number; title: string | null; uri: string; answer_hash: string; solved_by: string | null; solved_at: string | null };
 export type Round = { id: number; title: string | null; status: string; opens_at: string; unlock_at: string; prize_lamports: number | null; winner: string | null; cracked_at: string | null; is_demo: boolean; stages: Stage[] };
 export type Stats = {
-  monolith_lamports: number | null; round: Round | null; agents_now: number | null; attempts_today: number | null;
+  monolith_lamports: number | null; treasury_lamports: number | null; treasury: string | null; program_live: boolean; round: Round | null; agents_now: number | null; attempts_today: number | null;
   series: { minute: string; n: number }[]; monolith: { status: string; solver: string | null; p_hex: string | null; q_hex: string | null; payable_at: string | null } | null;
   flows: Record<string, number>; flows_demo?: boolean; demo: boolean; unsolved_since: string;
 };

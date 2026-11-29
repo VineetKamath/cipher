@@ -6,6 +6,10 @@ export const SITE = {
   cluster: (process.env.NEXT_PUBLIC_CLUSTER || "devnet") as "devnet" | "mainnet-beta",
   programId: process.env.NEXT_PUBLIC_PROGRAM_ID || "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS",
   mint: process.env.NEXT_PUBLIC_CIPHER_MINT || "",
+  /** Public address of the rewards/treasury wallet (never a key). Empty = not shown. */
+  treasury: process.env.NEXT_PUBLIC_TREASURY_WALLET || "",
+  /** Set "true" only after the Anchor program is deployed on this cluster; until then vault numbers show "-". */
+  programLive: process.env.NEXT_PUBLIC_PROGRAM_LIVE === "true",
 };
 
 export const RULES = {

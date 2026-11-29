@@ -3,6 +3,7 @@ import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLive } from "@/components/providers/Live";
 import { sol, num } from "@/lib/format";
+import { solscan } from "@/lib/config";
 import { RSA2048_DEC } from "@/lib/rsa2048";
 import { DemoBadge, Plate, Art } from "@/components/paper";
 
@@ -45,11 +46,12 @@ export function Hero() {
             </div>
           </motion.div>
           <motion.dl className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 border-t border-ink pt-5 max-w-2xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}>
-            {[["Monolith", sol(stats?.monolith_lamports)], ["This round", sol(stats?.round?.prize_lamports)], ["Agents now", num(stats?.agents_now)], ["Attempts today", num(stats?.attempts_today)]].map(([k, v]) => (
+            {[["Rewards wallet", sol(stats?.treasury_lamports)], ["Monolith", sol(stats?.monolith_lamports)], ["This round", sol(stats?.round?.prize_lamports)], ["Agents now", num(stats?.agents_now)]].map(([k, v]) => (
               <div key={k}><dt className="label">{k}</dt><dd className="data text-xl md:text-2xl mt-1">{v}</dd></div>
             ))}
             <DemoBadge show={!!stats?.demo} />
           </motion.dl>
+          {stats?.treasury && <p className="label mt-3 !normal-case !tracking-normal">Rewards wallet: <a className="data hover:text-red underline decoration-rule" href={solscan("account", stats.treasury)} target="_blank" rel="noopener noreferrer">{stats.treasury}</a>{!stats.program_live && " · on-chain vaults open at program launch"}</p>}
         </div>
 
         <motion.div className="relative" style={{ y }} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3, duration: 1.1, ease: [0.2, 0.7, 0.1, 1] }}>

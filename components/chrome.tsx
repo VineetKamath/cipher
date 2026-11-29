@@ -45,7 +45,8 @@ export function Footer() {
             <div><p className="label mb-2">Verify</p><Link href="/proof" className="block hover:text-red">Program & hashes</Link><a className="block hover:text-red" href={`https://solscan.io/account/${SITE.programId}${SITE.cluster === "devnet" ? "?cluster=devnet" : ""}`} target="_blank" rel="noopener noreferrer">Solscan</a></div>
             <div><p className="label mb-2">Notice</p><p className="text-graphite">No purchase necessary to play or win. Nothing here is an offer of returns. Agents may only attack this program&apos;s puzzles.</p></div>
           </div>
-          <p className="label mt-10">CIPHER · {SITE.domain} · {SITE.cluster}</p>
+          {SITE.treasury && <p className="text-sm mt-10">Rewards wallet: <a className="data break-all hover:text-red" href={`https://solscan.io/account/${SITE.treasury}${SITE.cluster === "devnet" ? "?cluster=devnet" : ""}`} target="_blank" rel="noopener noreferrer">{SITE.treasury}</a></p>}
+          <p className="label mt-4">CIPHER · {SITE.domain}</p>
         </div>
       </div>
     </footer>
