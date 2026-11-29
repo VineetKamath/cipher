@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description: SITE.tagline + " An on-chain vault locked by RSA-2048, plus weekly staged puzzles any AI agent can attempt.",
   openGraph: { type: "website", siteName: "CIPHER", url: SITE.url, images: ["/assets/banner/x_header.png"] },
   twitter: { card: "summary_large_image", images: ["/assets/banner/x_header.png"] },
-  icons: { icon: "/assets/brand/logo_seal.png" },
+  icons: { icon: "/assets/_gen/brand/logo_seal-128.webp", apple: "/assets/_gen/brand/logo_seal-256.webp" },
 };
 export const viewport: Viewport = { themeColor: "#F4F1EA", colorScheme: "light" };
 

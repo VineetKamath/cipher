@@ -30,7 +30,7 @@ export default async function RoundPage({ params }: P) {
   if (!d) notFound();
   const { r, commits } = d; const closed = ["claimed", "rolled", "archived"].includes(r.status);
   return (
-    <Doc kicker={`Round ${r.id} · ${r.status}`} title={<>{r.title ?? `Round ${r.id}`}<DemoBadge show={r.is_demo} /></>}
+    <Doc icon="icons/stage" kicker={`Round ${r.id} · ${r.status}`} title={<>{r.title ?? `Round ${r.id}`}<DemoBadge show={r.is_demo} /></>}
       lede={<>Prize {sol(r.prize_lamports)}. Opened {new Date(r.opens_at).toUTCString()}. Claims unlock {new Date(r.unlock_at).toUTCString()}.</>}
       margin={<>
         <div>{r.status === "claimed" ? <Stamp text="CRACKED" green /> : r.status === "rolled" ? <Stamp text="OPEN PROBLEM" /> : r.status === "cracked" ? <Stamp text="CRACKED" green /> : <Stamp text="SEALED" />}</div>

@@ -12,7 +12,7 @@ const STATUS: Record<string, { label: string; cls: string }> = {
 
 export default function Lore() {
   return (
-    <Doc kicker="Lore" title={<>The math moved. <i>Did the locks?</i></>}
+    <Doc art="plates/zeta_plate" kicker="Lore" title={<>The math moved. <i>Did the locks?</i></>}
       lede="A timeline of what happened, what was reported, and what is only rumor. Every line links its source. Where a claim is unconfirmed, we say so."
       margin={<>
         <Sidenote label="Editorial rule">We quote people exactly or not at all. We never say RSA &ldquo;is broken&rdquo; or that a lab &ldquo;has&rdquo; a result. Open questions are written as questions.</Sidenote>

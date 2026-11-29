@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLive, useNow, type LiveEvent } from "@/components/providers/Live";
 import { useSound } from "@/components/providers/Sound";
 import { hms, short } from "@/lib/format";
+import { Art } from "@/components/paper";
 
 type Crack = { kind: "stage" | "round"; round: number; stage: number; solver: string; claimableAt: number } | null;
 type Mono = { solver: string; p: string; q: string } | null;
@@ -58,15 +59,10 @@ export function CrackLayer() {
 }
 
 function SealSplit({ reduce }: { reduce: boolean }) {
-  const half = (d: string, dir: number) => (
-    <motion.path d={d} fill="#D7261E" initial={{ x: 0, rotate: 0 }} animate={reduce ? {} : { x: dir * 7, rotate: dir * 14 }} transition={{ delay: 0.15, type: "spring", stiffness: 200 }} style={{ transformOrigin: "40px 40px" }} />
-  );
   return (
-    <svg viewBox="0 0 80 80" className="w-16 h-16 shrink-0" aria-hidden>
-      {half("M40 4 C18 4 4 18 4 40 C4 62 18 76 40 76 L36 60 L44 48 L34 36 L42 22 Z", -1)}
-      {half("M40 4 C62 4 76 18 76 40 C76 62 62 76 40 76 L36 60 L44 48 L34 36 L42 22 Z", 1)}
-      <circle cx="40" cy="34" r="5" fill="#F4F1EA" /><path d="M37 38 L43 38 L41 52 L39 52 Z" fill="#F4F1EA" />
-    </svg>
+    <motion.div className="w-20 shrink-0" initial={reduce ? { opacity: 0 } : { scale: 0.4, rotate: -30, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 300, damping: 14 }}>
+      <Art src="plates/broken_seal" w={80} className="w-20 h-auto" />
+    </motion.div>
   );
 }
 

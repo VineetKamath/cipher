@@ -6,7 +6,7 @@ import { join, relative, extname } from "node:path";
 const ROOT = new URL("../public/assets/", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
 const OUT = join(ROOT, "_gen");
 const MANIFEST = new URL("../lib/assets-manifest.json", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
-const WIDTHS = { plates: [480, 960, 1600], banner: [1500], brand: [128, 256, 512], icons: [48, 96], stamps: [200, 400], agents: [96, 192], paper: [512] };
+const WIDTHS = { plates: [480, 960, 1600], banner: [1500], brand: [128, 256, 512], icons: [96, 192, 384], stamps: [240, 480], agents: [64, 128, 256], paper: [512, 1024] };
 
 function walk(d) { return existsSync(d) ? readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? (f === "_gen" ? [] : walk(p)) : [p]; }) : []; }
 

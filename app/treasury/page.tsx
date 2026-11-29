@@ -13,7 +13,7 @@ export default async function Treasury() {
   const db = supa();
   const flows = db ? (await db.from("treasury_flows").select("*").order("ts", { ascending: false }).limit(50)).data ?? [] : [];
   return (
-    <Doc kicker="The Pot" title="Treasury" lede="A share of creator fees funds the rounds and grows the Monolith. Every lamport moves by an on-chain transfer you can look up."
+    <Doc icon="icons/treasury" kicker="The Pot" title="Treasury" lede="A share of creator fees funds the rounds and grows the Monolith. Every lamport moves by an on-chain transfer you can look up."
       margin={<Sidenote label="Refills">are signed on an operator&apos;s own machine with <code className="data">scripts/refill.ts</code>. The web server never holds a private key.</Sidenote>}>
       <PotDiagram />
       <H2>Ledger</H2>

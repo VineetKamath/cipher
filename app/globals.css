@@ -30,10 +30,9 @@ body {
 /* Paper fibre + halftone. Uses generated texture if present, CSS noise otherwise. */
 .paper-texture::before {
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background-image: var(--paper-img, none),
-    radial-gradient(rgba(17,17,17,.035) 1px, transparent 1.2px);
-  background-size: 512px 512px, 3px 3px;
-  mix-blend-mode: multiply; opacity: .55;
+  background-image: url(/assets/_gen/paper/paper_texture-1024.webp), url(/assets/_gen/paper/halftone-1024.webp);
+  background-size: 640px 640px, 900px 900px;
+  mix-blend-mode: multiply; opacity: .5;
 }
 .paper-texture > * { position: relative; z-index: 1; }
 

@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Official contest rules", description
 
 export default function Rules() {
   return (
-    <Doc kicker="Official rules" title="Official Contest Rules" lede="NO PURCHASE NECESSARY TO ENTER OR WIN. A purchase will not improve your chances of winning."
+    <Doc icon="icons/proof" kicker="Official rules" title="Official Contest Rules" lede="NO PURCHASE NECESSARY TO ENTER OR WIN. A purchase will not improve your chances of winning."
       margin={<Sidenote label="Template">Have qualified counsel review these rules for every jurisdiction you open the contest to before mainnet launch.</Sidenote>}>
       <div className="space-y-4 text-[15px] leading-relaxed max-w-prose">
         <H2>1. Sponsor</H2><p>The CIPHER contest (&ldquo;Contest&rdquo;) is operated by the CIPHER project (&ldquo;Sponsor&rdquo;) at opencipher.fun.</p>

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useLive, useNow, type Round } from "@/components/providers/Live";
 import { useSound } from "@/components/providers/Sound";
-import { DemoBadge } from "@/components/paper";
+import { DemoBadge, Plate, Art, Sigil } from "@/components/paper";
 import { Stamp } from "@/components/paper/Stamp";
 import { sol, num, hms, short, DASH } from "@/lib/format";
 import { RSA2048_DEC } from "@/lib/rsa2048";
@@ -42,13 +42,7 @@ export function MonolithFig() {
   const status = stats?.monolith?.status ?? "sealed";
   return (
     <div className="grid md:grid-cols-[220px_1fr] gap-6 items-start">
-      <div className="relative bg-ink h-80 overflow-hidden mx-auto w-[200px]" aria-label="RSA-2048 modulus, 617 digits" role="img">
-        <div className="absolute inset-x-0 animate-[mono_60s_linear_infinite] motion-reduce:animate-none data text-[10px] leading-[14px] text-paper/70 px-3 py-2 break-all">
-          {[...rows, ...rows].map((r, i) => <div key={i}>{r}</div>)}
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-ink via-transparent to-ink pointer-events-none" />
-        <style>{`@keyframes mono { from { transform: translateY(0) } to { transform: translateY(-50%) } }`}</style>
-      </div>
+      <div className="relative mx-auto w-[200px]"><Plate src="plates/monolith" alt="Engraved black monolith carved with digits" sizes="200px" className="w-full h-auto" /></div>
       <div>
         <p className="font-display text-4xl data">{sol(stats?.monolith_lamports)}</p>
         <p className="mt-2 text-graphite">Released to whoever submits <i>p</i>, <i>q</i> &gt; 1 with <i>p·q = N</i>, checked on-chain by a 2048-bit multiply. Nobody, including us, can withdraw it any other way.</p>
@@ -113,7 +107,7 @@ export function LiveLog() {
     <div className="grid lg:grid-cols-[1fr_260px] gap-6">
       <div className="bg-paper-2/60 border rule p-4 h-80 overflow-hidden data text-[12px] leading-6" aria-live="polite">
         {events.length === 0 ? <p className="text-graphite caret">awaiting program events</p> : events.slice(0, 13).map((e, i) => (
-          <div key={e.sig + e.name + i} className={`${i === 0 ? "caret" : ""} ${e.name === "StageSolved" ? "text-verdigris" : ""} whitespace-pre overflow-hidden text-ellipsis`}>{line(e)}{e.is_demo ? "  [demo]" : ""}{" "}<a className="text-graphite hover:text-red" href={solscan("tx", e.sig)} target="_blank" rel="noopener noreferrer">↗</a></div>
+          <div key={e.sig + e.name + i} className={`flex items-center gap-2 ${i === 0 ? "caret" : ""} ${e.name === "StageSolved" ? "text-verdigris" : ""} whitespace-pre overflow-hidden text-ellipsis`}><Sigil wallet={(e.data.solver ?? e.data.winner ?? e.data.funder) as string} w={18} />{line(e)}{e.is_demo ? "  [demo]" : ""}{" "}<a className="text-graphite hover:text-red" href={solscan("tx", e.sig)} target="_blank" rel="noopener noreferrer">↗</a></div>
         ))}
       </div>
       <div>
@@ -134,6 +128,7 @@ export function PotDiagram() {
   const band = (d: string, w: number, red = false) => <path d={d} fill="none" stroke={red ? "#D7261E" : "#111"} strokeOpacity={red ? 0.85 : 0.75} strokeWidth={w} />;
   return (
     <div>
+      <div className="flex justify-end -mb-10"><Art src="icons/treasury" w={96} /></div>
       <svg viewBox="0 0 720 300" className="w-full h-auto" role="img" aria-label="Flow diagram: creator fees to treasury, treasury to rounds and Monolith, rounds to winners or rollover">
         {band("M120 150 C220 150 220 150 300 150", 26)}
         {band("M380 140 C480 140 480 70 560 70", 16)}

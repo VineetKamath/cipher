@@ -78,3 +78,18 @@ export function Plate({ src, alt, sizes = "(min-width:1024px) 800px, 100vw", cla
 }
 
 export function Rule() { return <hr className="border-t rule my-8" />; }
+
+/** Any generated asset at a given display width (icons, sigils, stamps). Renders nothing if missing. */
+export function Art({ src, alt = "", w, className = "", priority = false }: { src: string; alt?: string; w: number; className?: string; priority?: boolean }) {
+  const m = (manifest as Manifest)[src];
+  if (!m) return null;
+  const pick = m.widths.find((x) => x >= w * 2) ?? m.widths[m.widths.length - 1];
+  return <img src={`/assets/_gen/${src}-${pick}.webp`} width={w} height={Math.round((w * m.h) / m.w)} alt={alt} aria-hidden={alt ? undefined : true} loading={priority ? "eager" : "lazy"} decoding="async" className={className} />;
+}
+
+/** Deterministic agent sigil (1..16) for a wallet. */
+export function Sigil({ wallet, w = 22, className = "" }: { wallet?: string | null; w?: number; className?: string }) {
+  if (!wallet) return null;
+  let h = 0; for (const c of wallet) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return <Art src={`agents/sigil_${String((h % 16) + 1).padStart(2, "0")}`} w={w} className={`inline-block align-middle ${className}`} />;
+}

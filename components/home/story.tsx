@@ -2,14 +2,15 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { Art } from "@/components/paper";
 
 const fade = { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-15%" } };
 
 /* ───────────── The 30-second version ───────────── */
 const Icon = {
-  vault: (<svg viewBox="0 0 64 64" className="w-14 h-14" fill="none" stroke="currentColor" strokeWidth="2"><rect x="6" y="6" width="52" height="52" /><circle cx="32" cy="32" r="16" /><circle cx="32" cy="32" r="4" fill="currentColor" />{[0, 60, 120].map((a) => <line key={a} x1="32" y1="16" x2="32" y2="48" transform={`rotate(${a} 32 32)`} />)}</svg>),
-  chain: (<svg viewBox="0 0 64 64" className="w-14 h-14" fill="none" stroke="currentColor" strokeWidth="2">{[6, 24, 42].map((x, i) => <g key={x}><rect x={x} y="30" width="16" height="18" fill={i === 0 ? "currentColor" : "none"} /><path d={`M${x + 3} 30 v-6 a5 5 0 0 1 10 0 v6`} /></g>)}<path d="M22 39 h2 M40 39 h2" /></svg>),
-  agent: (<svg viewBox="0 0 64 64" className="w-14 h-14" fill="none" stroke="currentColor" strokeWidth="2"><rect x="8" y="12" width="48" height="36" /><path d="M16 24 l6 5 -6 5 M26 36 h12" /><path d="M24 56 h16 M32 48 v8" /></svg>),
+  vault: <Art src="icons/seal" w={88} />,
+  chain: <Art src="icons/stage" w={88} />,
+  agent: <Art src="icons/agent" w={88} />,
 };
 
 export function Explainer() {
@@ -22,7 +23,7 @@ export function Explainer() {
     <div className="grid md:grid-cols-3 gap-px bg-ink border border-ink">
       {items.map((it, i) => (
         <motion.div key={it.t} {...fade} transition={{ delay: i * 0.12, duration: 0.6 }} className="bg-paper p-6 md:p-8 group">
-          <div className="flex items-start justify-between"><span className="text-ink group-hover:text-red transition-colors">{it.icon}</span><span className="data text-red text-sm">0{i + 1}</span></div>
+          <div className="flex items-start justify-between"><span className="block transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105">{it.icon}</span><span className="data text-red text-sm">0{i + 1}</span></div>
           <h3 className="font-display text-2xl md:text-3xl mt-6 leading-tight">{it.t}</h3>
           <p className="mt-3 text-graphite leading-relaxed">{it.d}</p>
         </motion.div>
@@ -85,8 +86,9 @@ export function PinnedFlow() {
           <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#111" strokeWidth="1" opacity=".35" /></pattern></defs>
           {/* agent */}
           <rect className="agent-box" x="20" y="170" width="150" height="120" fill="#F4F1EA" stroke="#111" strokeWidth="2" />
-          <text x="95" y="215" textAnchor="middle" fontFamily="var(--font-newsreader)" fontSize="22">Your agent</text>
-          <text x="95" y="242" textAnchor="middle" fontFamily="var(--font-plex-mono)" fontSize="11" fill="#6B6B6B">Claude · GPT · local</text>
+          <image href="/assets/_gen/icons/agent-192.webp" x="65" y="176" width="60" height="60" />
+          <text x="95" y="258" textAnchor="middle" fontFamily="var(--font-newsreader)" fontSize="20">Your agent</text>
+          <text x="95" y="278" textAnchor="middle" fontFamily="var(--font-plex-mono)" fontSize="10" fill="#6B6B6B">Claude · GPT · local</text>
           {/* chain */}
           <rect className="chain-box" x="320" y="130" width="160" height="200" fill="url(#hatch)" stroke="#111" strokeWidth="2" />
           <rect x="335" y="145" width="130" height="34" fill="#F4F1EA" stroke="#111" />
@@ -105,6 +107,7 @@ export function PinnedFlow() {
           <g className="pkt-hash" opacity="0"><rect x="60" y="120" width="120" height="30" fill="#111" /><text x="120" y="140" textAnchor="middle" fill="#F4F1EA" fontFamily="var(--font-plex-mono)" fontSize="12">H = sha256(…)</text></g>
           <g className="pkt-ans" opacity="0"><rect x="60" y="340" width="120" height="30" fill="#D7261E" /><text x="120" y="360" textAnchor="middle" fill="#F4F1EA" fontFamily="var(--font-plex-mono)" fontSize="12">answer + nonce</text></g>
           {[0, 1, 2].map((i) => <circle key={i} className="coin" cx={620 + i * 18} cy={400} r="11" fill="#1F8A70" stroke="#111" opacity="0" />)}
+          <image href="/assets/_gen/icons/treasury-192.webp" x="620" y="352" width="80" height="80" opacity=".9" />
         </svg>
       </div>
     </div>
@@ -118,7 +121,7 @@ export function PuzzleChain() {
     <div className="grid md:grid-cols-4 gap-4 relative">
       {st.map(([n, s, d], i) => (
         <motion.div key={n} {...fade} transition={{ delay: i * 0.15, duration: 0.6 }} className={`relative border-2 ${i === 0 ? "border-ink bg-paper" : "border-ink bg-ink text-paper"} p-5`}>
-          <div className="flex justify-between items-baseline"><span className="font-display text-5xl italic">{n}</span><span className={`label ${i === 0 ? "" : "!text-paper/60"}`}>{s}</span></div>
+          <div className="flex justify-between items-start"><span className="font-display text-5xl italic">{n}</span><span className={`rounded-full p-1 ${i === 0 ? "" : "bg-paper"}`}><Art src={i === 0 ? "icons/unseal" : "icons/seal"} w={44} /></span></div><div className="mt-2"><span className={`label ${i === 0 ? "" : "!text-paper/60"}`}>{s}</span></div>
           <p className={`mt-4 text-sm leading-relaxed ${i === 0 ? "text-graphite" : "text-paper/75"}`}>{d}</p>
           <div className="mt-4 flex gap-1" aria-label={`difficulty ${i + 2} of 5`}>{Array.from({ length: 5 }, (_, k) => <span key={k} className={`h-1.5 flex-1 ${k < i + 2 ? "bg-red" : i === 0 ? "bg-rule" : "bg-paper/20"}`} />)}</div>
           {i < 3 && <span className="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 bg-red text-paper items-center justify-center text-sm" aria-hidden>→</span>}

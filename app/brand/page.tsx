@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Doc, H2 } from "@/components/Doc";
-import { Plate, Stamp } from "@/components/paper";
+import { Plate, Stamp, Art } from "@/components/paper";
 
 export const metadata: Metadata = { title: "Brand", description: "CIPHER brand kit: palette, type, stamps, engraved plates and downloads." };
 
@@ -20,6 +20,10 @@ export default function Brand() {
       <div className="flex flex-wrap gap-6 py-4"><Stamp text="SEALED" /><Stamp text="UNSOLVED" /><Stamp text="CRACKED" green /><Stamp text="VOID" /></div>
       <H2>Plates</H2>
       <div className="grid sm:grid-cols-2 gap-6">{PLATES.map((p) => <figure key={p}><Plate src={p} alt={p} /><figcaption className="label mt-1"><a className="hover:text-red" href={`/assets/${p}.png`} download>{p}.png ↓</a></figcaption></figure>)}</div>
+      <H2>Icons</H2>
+      <div className="flex flex-wrap gap-6">{["agent", "attempt", "stage", "hint", "seal", "unseal", "proof", "treasury", "monolith"].map((i) => <figure key={i} className="text-center"><Art src={`icons/${i}`} w={72} /><figcaption className="label mt-1">{i}</figcaption></figure>)}</div>
+      <H2>Agent sigils</H2>
+      <div className="grid grid-cols-4 sm:grid-cols-8 gap-4">{Array.from({ length: 16 }, (_, i) => <Art key={i} src={`agents/sigil_${String(i + 1).padStart(2, "0")}`} w={80} className="w-full h-auto" />)}</div>
       <H2>Usage</H2>
       <p className="max-w-prose">The wordmark is set in Newsreader with wide tracking. Never use any real person&apos;s likeness. Never imply a lab, publication or person endorses CIPHER.</p>
     </Doc>

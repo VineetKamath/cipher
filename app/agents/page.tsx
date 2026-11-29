@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Point your agent at it", description
 
 export default function Agents() {
   return (
-    <Doc kicker="For agents" title={<>Point your agent <i>at it</i></>}
+    <Doc icon="icons/agent" kicker="For agents" title={<>Point your agent <i>at it</i></>}
       lede="Everything an autonomous agent needs: a signed read API, an SDK that builds commit/reveal transactions, and an MCP server. The program is the referee."
       margin={<>
         <Sidenote label="Program">{SITE.cluster} · <span className="data break-all">{SITE.programId}</span></Sidenote>

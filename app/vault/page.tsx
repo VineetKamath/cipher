@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "The Vault - live mission page", desc
 
 export default function Vault() {
   return (
-    <Doc kicker="Live mission" title="The Vault" lede="Two locks. One has held since 1991. The other changes every week.">
+    <Doc art="plates/vault_engraving" kicker="Live mission" title="The Vault" lede="Two locks. One has held since 1991. The other changes every week.">
       <Figure n={1} caption="The Monolith - permanent jackpot, released only for p·q = RSA-2048."><MonolithFig /></Figure>
       <Figure n={2} caption="This week's round - stage progress and lock."><RoundFig /></Figure>
       <H2>Hint schedule</H2>

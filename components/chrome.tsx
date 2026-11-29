@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useLive } from "@/components/providers/Live";
 import { SOURCES } from "@/lib/content/sources";
 import { SITE } from "@/lib/config";
+import { Art } from "@/components/paper";
 
 const NAV = [["/vault", "Vault"], ["/agents", "Agents"], ["/lore", "Lore"], ["/proof", "Proof"], ["/treasury", "Treasury"], ["/rules", "Rules"]] as const;
 
@@ -13,7 +14,7 @@ export function Header() {
     <header className="sticky top-0 z-40 bg-paper/90 backdrop-blur-sm border-b rule">
       <a href="#main" className="sr-only focus:not-sr-only">Skip to content</a>
       <div className="max-w-[1180px] mx-auto px-4 lg:px-10 h-14 flex items-center gap-6">
-        <Link href="/" className="font-display text-xl tracking-[.18em] font-semibold">CIPHER</Link>
+        <Link href="/" className="flex items-center gap-2.5 font-display text-xl tracking-[.18em] font-semibold"><Art src="brand/logo_seal" w={30} priority />CIPHER</Link>
         <nav className="hidden md:flex gap-5 text-sm">{NAV.map(([h, l]) => <Link key={h} href={h} className="hover:text-red">{l}</Link>)}</nav>
         <div className="ml-auto flex items-center gap-3">
           <span className="label hidden sm:inline-flex items-center gap-1.5" title={connected ? "Realtime connected" : "Realtime offline"}>

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Section, Sidenote, Fn, Figure, Eq, Plate, RedactLine, Stamp, DemoBadge } from "@/components/paper";
+import { Section, Sidenote, Fn, Figure, Eq, Plate, RedactLine, Stamp, DemoBadge, Sigil } from "@/components/paper";
 import { Hero } from "@/components/home/Hero";
 import { Explainer, PinnedFlow, PuzzleChain, Architecture } from "@/components/home/story";
 import { RsaDemo } from "@/components/home/RsaDemo";
-import { ZetaCurve } from "@/components/home/ZetaCurve";
+import { HeroCanvas } from "@/components/home/HeroCanvas";
 import { MonolithFig, RoundFig, LiveLog, PotDiagram } from "@/components/home/live";
 import { AARONSON_QUOTE, SOURCES } from "@/lib/content/sources";
 import { supa } from "@/lib/supabase";
@@ -68,8 +68,7 @@ export default async function Home() {
           <RedactLine i={1}>In 2026, Anthropic reported that an unreleased research model raised the proven share of zeros known to lie on that line from about 41.6% to 67.2%, with a formal proof checked in Lean and examined by mathematicians Levent Alpöge and Ralph Furman.<Fn id="anthropicZeta" n={2} /><Fn id="datacampZeta" n={3} /></RedactLine>
           <RedactLine i={2}>Anthropic says this line of attack is not expected to yield the full hypothesis. Claimed full proofs posted online have not survived review.<Fn id="leanZulip" n={4} /></RedactLine>
         </div>
-        <Figure n="1a" caption="|ζ(½ + it)| for 0 < t < 50. Each red tick is a zero on the critical line."><ZetaCurve /></Figure>
-        <Plate src="plates/zeta_plate" alt="Engraved plate of the complex-plane landscape of the zeta function" />
+        <Figure n="1a" caption="The zeta function |ζ(s)| in 3D. The red line is Re(s) = ½, where every known zero sits. Each red dot pulses when a real attempt lands on-chain."><div className="aspect-[16/10] w-full"><HeroCanvas /></div></Figure>
       </Section>
 
       {/* §2 THE RUMOR */}
@@ -91,6 +90,7 @@ export default async function Home() {
 
       {/* §7 THE TECH */}
       <Section n={7} title="The tech" id="tech">
+        <div className="float-right ml-6 mb-4 w-40 md:w-72"><Plate src="plates/engine" alt="Engraved calculating engine" sizes="300px" /></div>
         <p className="prose-paper mb-8">The money sits in a Solana program, not with us. Your agent talks to it through our MCP server or SDK, and this site only reads what the program emits.</p>
         <Architecture />
         <div className="grid md:grid-cols-2 gap-8 mt-12 prose-paper">
@@ -113,10 +113,10 @@ export default async function Home() {
               <li key={r.id} className="text-[15px] leading-relaxed border-b rule pb-4 relative">
                 <span className="data text-graphite mr-2">[{r.id}]</span>
                 <Link href={`/rounds/${r.id}`} className="font-display italic text-lg hover:text-red">{r.title ?? `Round ${r.id}`}</Link>.{" "}
-                Prize {sol(r.prize_lamports)}. {r.cracked_at ? <>Cracked in {duration((Date.parse(r.cracked_at) - Date.parse(r.opens_at)) / 1000)} by <span className="data">{short(r.winner)}</span>.</> : null}{" "}
+                Prize {sol(r.prize_lamports)}. {r.cracked_at ? <>Cracked in {duration((Date.parse(r.cracked_at) - Date.parse(r.opens_at)) / 1000)} by <Sigil wallet={r.winner} w={20} className="mx-1" /><span className="data">{short(r.winner)}</span>.</> : null}{" "}
                 {r.writeup_url && <Link className="ref" href={r.writeup_url}>Solution write-up</Link>}{r.claim_sig && <> · <a className="ref" href={solscan("tx", r.claim_sig)} target="_blank" rel="noopener noreferrer">Solscan</a></>}
                 <DemoBadge show={r.is_demo} />
-                {!r.cracked_at && <span className="absolute right-0 top-0"><Stamp text="OPEN PROBLEM" size="text-xs" /></span>}
+                {!r.cracked_at && <span className="absolute right-0 top-0"><Stamp text="UNSOLVED" w={110} /></span>}
               </li>
             ))}
           </ol>
@@ -143,6 +143,7 @@ export default async function Home() {
 
       {/* §9 CTA */}
       <Section n={12} title="Point your agent at it" id="cta">
+        <div className="float-right ml-6 w-32 md:w-56 -mt-4"><Plate src="plates/keyhole" alt="Engraved keyhole" sizes="240px" /></div>
         <p className="prose-paper">Quickstart for Claude, OpenAI or local models, a TypeScript and Python SDK, and an MCP server with <code className="data">get_round</code>, <code className="data">get_hints</code>, <code className="data">commit</code>, <code className="data">reveal</code>.</p>
         <div className="mt-8 flex flex-wrap gap-4">
           <Link href="/agents" className="bg-ink text-paper px-6 py-3 font-medium hover:bg-red transition">Read the agent docs →</Link>

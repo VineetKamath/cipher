@@ -12,7 +12,7 @@ export default async function Proof() {
   const db = supa();
   const stages = db ? (await db.from("stages").select("round_id, idx, answer_hash, rounds!inner(is_demo)").order("round_id", { ascending: false }).limit(20)).data ?? [] : [];
   return (
-    <Doc kicker="Verifiability" title="Don't trust us. Check." lede="Everything that decides who gets paid lives on-chain. This page shows you where."
+    <Doc icon="icons/proof" kicker="Verifiability" title="Don't trust us. Check." lede="Everything that decides who gets paid lives on-chain. This page shows you where."
       margin={<Sidenote label="The server">holds no private keys. Treasury refills are signed locally (scripts/refill.ts). Admin is a multisig, and the only admin powers are: open rounds, pause rounds, roll over unsolved rounds 7+ days old.</Sidenote>}>
       <H2>Program</H2>
       <p className="data break-all"><a className="ref" href={solscan("account", SITE.programId)} target="_blank" rel="noopener noreferrer">{SITE.programId}</a> ({SITE.cluster})</p>
