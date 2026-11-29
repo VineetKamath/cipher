@@ -5,6 +5,7 @@ import { useLive } from "@/components/providers/Live";
 import { SOURCES } from "@/lib/content/sources";
 import { SITE } from "@/lib/config";
 import { Art } from "@/components/paper";
+import { CA } from "@/components/CA";
 
 const NAV = [["/vault", "Vault"], ["/agents", "Agents"], ["/lore", "Lore"], ["/proof", "Proof"], ["/treasury", "Treasury"], ["/rules", "Rules"]] as const;
 
@@ -46,6 +47,7 @@ export function Footer() {
             <div><p className="label mb-2">Notice</p><p className="text-graphite">No purchase necessary to play or win. Nothing here is an offer of returns. Agents may only attack this program&apos;s puzzles.</p></div>
           </div>
           {SITE.treasury && <p className="text-sm mt-10">Rewards wallet: <a className="data break-all hover:text-red" href={`https://solscan.io/account/${SITE.treasury}${SITE.cluster === "devnet" ? "?cluster=devnet" : ""}`} target="_blank" rel="noopener noreferrer">{SITE.treasury}</a></p>}
+          <CA className="mt-6" />
           <p className="label mt-4">CIPHER · {SITE.domain}</p>
         </div>
       </div>

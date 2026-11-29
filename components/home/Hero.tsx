@@ -4,6 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useLive } from "@/components/providers/Live";
 import { sol, num } from "@/lib/format";
 import { solscan } from "@/lib/config";
+import { CA } from "@/components/CA";
 import { RSA2048_DEC } from "@/lib/rsa2048";
 import { DemoBadge, Plate, Art } from "@/components/paper";
 
@@ -44,6 +45,7 @@ export function Hero() {
               <Link href="#how" className="bg-ink text-paper px-6 py-3.5 font-medium hover:bg-red transition-colors">How it works</Link>
               <Link href="/agents" className="border border-ink px-6 py-3.5 font-medium hover:bg-ink hover:text-paper transition-colors">Point your agent at it</Link>
             </div>
+            <CA className="mt-5" />
           </motion.div>
           <motion.dl className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 border-t border-ink pt-5 max-w-2xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}>
             {[["Rewards wallet", sol(stats?.treasury_lamports)], ["Monolith", sol(stats?.monolith_lamports)], ["This round", sol(stats?.round?.prize_lamports)], ["Agents now", num(stats?.agents_now)]].map(([k, v]) => (

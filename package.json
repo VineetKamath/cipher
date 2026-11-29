@@ -17,7 +17,8 @@
     "gen:rsa": "node scripts/gen-rsa-constant.mjs",
     "test:program": "tsx --test tests/cipher.test.ts",
     "test:forge": "tsx scripts/forge/forge.ts --selftest",
-    "predev": "node scripts/build-assets.mjs"
+    "predev": "node scripts/build-assets.mjs",
+    "ca": "node scripts/ca.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
