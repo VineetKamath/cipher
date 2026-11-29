@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+target/
+.anchor/
+test-ledger/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.local
+.env.*.local
+# Generated WebP variants + manifest (rebuilt by scripts/build-assets.mjs)
+public/assets/_gen/
+lib/assets-manifest.json
+# NEVER commit puzzle secrets or keys
+sealed/
+forge-out/
+*.secret.json
+keys/
+*-keypair.json
+__pycache__/
